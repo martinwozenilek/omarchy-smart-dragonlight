@@ -11,8 +11,8 @@ It is a copy of [Smart Backlight](https://github.com/DavidClawson/omarchy-smart-
 - **A curve for each, that you can drag.** Ambient light on a log scale of lux against level. The screen's default was tuned on a Surface Laptop 8: 1 lux → 15 %, 10 → 33 %, 30 → 40 %, 100 → 55 %, 300 → 80 %, 1000 lux → 100 %. The keyboard's is a staircase over its levels (Off, Low, Mid, High), each point holding its level until the next one, and points snap to the levels as you drag them. Its default is Smart Backlight's bell as steps: Low in the dark (below 3 lux, your eyes have adjusted), Mid in a dim room (3–15 lux), Low in a lit room (15–40 lux), and Off from 40 lux, when the keycaps are readable.
 - **Your keys shift the curve.** Change a light yourself in Auto and the difference to its curve becomes an offset (in whole levels for the keyboard), like GNOME does. The light keeps following the room from there, and the offset is kept across logins. The dashed line in the panel shows the curve with the offset; *Back to the curve* drops it.
 - **Two modes for each:** Auto, and Manual (left to your keys; with both in Manual the sensor is released). What you set in Manual is not learned: switching back to Auto takes the light back to its curve, with the offset it had.
-- **Stays out of the way.** No reads or writes while the built-in panel is blanked (the lock screen's DPMS off, which also turns the keyboard light off) or disabled (lid closed with an external monitor). The sensor is released while the lid is closed, and copes with `iio-sensor-proxy` stopping and starting around suspend.
-- **Nothing polls.** It sleeps until `monitor-sensor` reports a change, the screen's backlight sends a uevent, or logind reports the lid. Timers run only while a decision or a fade is under way.
+- **Stays out of the way.** No changes while the built-in panel is blanked (the lock screen's DPMS off, which also turns the keyboard light off) or disabled (lid closed with an external monitor). The sensor is released while the lid is closed, and copes with `iio-sensor-proxy` stopping and starting around suspend.
+- **Nothing polls.** It sleeps until `monitor-sensor` reports a change, the screen's backlight sends a uevent, logind reports the lid, or your input pauses for 2 s (to look at the keyboard's level once). Timers run only while a decision or a fade is under way.
 
 Click the sun icon in the bar to open the panel; the Screen / Keyboard switch picks which light it shows. Right-click the icon to switch both lights between Auto and Manual.
 
@@ -42,7 +42,7 @@ omarchy plugin add https://github.com/martinwozenilek/omarchy-smart-dragonlight 
 
 If iio-sensor-proxy shows no light sensor for a minute, the plugin logs a warning and stays idle. External monitors are left alone.
 
-Tested on a Microsoft Surface Laptop 8 (15", Snapdragon X2 Elite). If it works, or doesn't, on your machine, please open an issue with the model.
+Tested on a Microsoft Surface Laptop 8 (15", Snapdragon X2 Elite), including lock and unlock, suspend and resume, and closing the lid. If it works, or doesn't, on your machine, please open an issue with the model.
 
 **Laptop with the sensor in `/sys/bus/iio/devices/` (most Intel and AMD laptops, MacBooks)?** Use [Smart Backlight](https://github.com/DavidClawson/omarchy-smart-backlight), which reads that directly.
 
@@ -85,12 +85,13 @@ The logic that doesn't touch the screen or hardware (light scale, curve, decisio
 
 ```sh
 node tests/model.test.js
+omarchy plugin validate .
 ```
 
 Set `SMARTDRAGONLIGHT_DEBUG=1` in the shell's environment for detailed logs. Normal events are logged at info level: `journalctl --user -f | grep smartdragonlight`.
 
-After changing the bar widget's QML, restart the shell (`omarchy restart shell`) to load it. Changes to the service and the settings apply on their own.
+After changing any QML file, the bar widget's or the service's, restart the shell (`omarchy restart shell`): reloading plugins keeps the old QML cached. Changes to the settings file apply on their own.
 
 ## License
 
-MIT. Based on Smart Backlight, © 2026 Smart Backlight contributors.
+MIT, see [LICENSE](LICENSE). Based on [Smart Backlight](https://github.com/DavidClawson/omarchy-smart-backlight), © 2026 Smart Backlight contributors.
