@@ -17,7 +17,7 @@ omarchy-shell smartdragonlight resetOffset all        # screen|keyboard|all
 journalctl --user -f | grep smartdragonlight   # info-level events; SMARTDRAGONLIGHT_DEBUG=1 in the shell's env for detail
 ```
 
-On the development machine the plugin is installed as a symlink: `~/.config/omarchy/plugins/smartdragonlight.ambient -> this repo`. **`omarchy-shell shell reloadPlugins` keeps the old QML cached, for the service as well as the widget**: after changing any `.qml`, run `omarchy restart shell` before testing, or you test old code.
+On the development machine the plugin is installed from GitHub (`omarchy plugin add https://github.com/martinwozenilek/omarchy-smart-dragonlight --enable`), a git clone in `~/.config/omarchy/plugins/smartdragonlight.ambient`, not this repo: a change here reaches the bar only after `git push` and `omarchy plugin update smartdragonlight.ambient`. To test unpushed changes, replace that folder with a symlink to this repo for the time being, and run `omarchy plugin add …` again afterwards. **`omarchy-shell shell reloadPlugins` keeps the old QML cached, for the service as well as the widget**: after changing any `.qml`, run `omarchy restart shell` before testing, or you test old code.
 
 ## Architecture
 
