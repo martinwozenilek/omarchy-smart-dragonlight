@@ -1,0 +1,33 @@
+{
+  "title": "Smart DragonLight",
+  "mode.auto": "Auto",
+  "mode.manual": "Manuell",
+  "status.room": "Umgebung: %1 lux",
+  "status.manual": "Deinen Tasten überlassen",
+  "status.offset": "Deine Tasten haben die Kurve um %1 verschoben",
+  "sensor.waiting": "Warte auf den Lichtsensor",
+  "sensor.gone": "Lichtsensor schläft",
+  "sensor.lid": "Deckel zu: Lichtsensor freigegeben",
+  "sensor.missing": "iio-sensor-proxy meldet keinen Umgebungslichtsensor",
+  "offset.reset": "Zurück zur Kurve",
+  "curve.hint": "Punkt ziehen, um ihn zu ändern. Doppelklick fügt einen Punkt hinzu, Rechtsklick entfernt ihn.",
+  "curve.ghost": "Die gestrichelte Linie enthält die Verschiebung durch deine Tasten.",
+  "curve.reset": "Kurve zurücksetzen",
+  "fade.over": "Übergang in %1 s",
+  "fade.instant": "Sofort ändern",
+  "tooltip.screen": "Bildschirm: %1 · %2",
+  "tooltip.keyboard": "Tastatur: %1 · %2",
+  "light.screen": "Bildschirm",
+  "light.keyboard": "Tastatur",
+  "status.keys.screen": "Die Helligkeitstasten verschieben die Kurve",
+  "status.keys.keyboard": "Omarchys Tasten für das Tastaturlicht (Strg + Helligkeit) verschieben die Kurve",
+  "level": "L%1",
+  "level.off": "Aus",
+  "status.offsetLevels": {
+    "one": "Deine Tasten haben die Kurve um %1 Stufe verschoben",
+    "other": "Deine Tasten haben die Kurve um %1 Stufen verschoben"
+  },
+  "level.low": "Niedrig",
+  "level.mid": "Mittel",
+  "level.high": "Hoch"
+}

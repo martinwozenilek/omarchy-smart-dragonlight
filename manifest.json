@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "smartdragonlight.ambient",
+  "name": "Smart DragonLight",
+  "version": "0.1.0",
+  "author": "martinwozenilek (based on Smart Backlight by its contributors)",
+  "description": "Sets the screen brightness and the keyboard backlight from the ambient light sensor on Snapdragon laptops, where the sensor is only reachable through iio-sensor-proxy, each on a curve you can drag; your keys shift the curve.",
+  "kinds": [
+    "service",
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "service": "Service.qml",
+    "barWidget": "SmartDragonLightWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Smart DragonLight",
+    "description": "Automatic screen and keyboard brightness from the ambient light sensor (iio-sensor-proxy)",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Smart DragonLight",
+  "mode.auto": "Auto",
+  "mode.manual": "Manual",
+  "status.room": "Ambient: %1 lux",
+  "status.manual": "Left to your keys",
+  "status.offset": "Your keys moved the curve by %1",
+  "sensor.waiting": "Waiting for the light sensor",
+  "sensor.gone": "Light sensor asleep",
+  "sensor.lid": "Lid closed: light sensor released",
+  "sensor.missing": "iio-sensor-proxy shows no ambient light sensor",
+  "offset.reset": "Back to the curve",
+  "curve.hint": "Drag a point to change it. Double-click to add a point, right-click to remove one.",
+  "curve.ghost": "The dashed line includes your keys' offset.",
+  "curve.reset": "Reset curve",
+  "fade.over": "Fade over %1 s",
+  "fade.instant": "Change instantly",
+  "tooltip.screen": "Screen: %1 · %2",
+  "tooltip.keyboard": "Keyboard: %1 · %2",
+  "light.screen": "Screen",
+  "light.keyboard": "Keyboard",
+  "status.keys.screen": "Your brightness keys shift the curve",
+  "status.keys.keyboard": "Omarchy's keyboard light keys (Ctrl + brightness) shift the curve",
+  "level": "L%1",
+  "level.off": "Off",
+  "status.offsetLevels": {
+    "one": "Your keys moved the curve by %1 level",
+    "other": "Your keys moved the curve by %1 levels"
+  },
+  "level.low": "Low",
+  "level.mid": "Mid",
+  "level.high": "High"
+}
