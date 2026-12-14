@@ -4,7 +4,12 @@ An [Omarchy](https://omarchy.org) shell plugin that sets the screen brightness a
 
 It is a copy of [Smart Backlight](https://github.com/DavidClawson/omarchy-smart-backlight) by its contributors (MIT), reworked for laptops whose light sensor Linux only reaches through `iio-sensor-proxy`. On Snapdragon X machines with the ADSP/libssc sensor stack (the Surface Laptop 8 this was made on, and likely other Surface and Snapdragon laptops) the sensor is **not** in `/sys/bus/iio/devices/`, so Smart Backlight and other sysfs readers find nothing.
 
-<img src="docs/panel.png" alt="The panel showing the screen's curve" width="320"> <img src="docs/keyboard.png" alt="The panel showing the keyboard's stepped curve" width="320">
+<table>
+  <tr>
+    <td valign="top"><img src="docs/panel.png" alt="The panel showing the screen's curve" width="318"></td>
+    <td valign="top"><img src="docs/keyboard.png" alt="The panel showing the keyboard's stepped curve" width="318"></td>
+  </tr>
+</table>
 
 - **Screen and keyboard, linked.** Both follow the same reading of the room, each on its own curve, so they change together.
 - **Follows the room, calmly.** A change in the light has to be bigger than a band around the light the lights are set for (about ±26 % in lux) and hold for 3 s (brighter) or 6 s (darker). The room's flicker or a hand over the sensor never moves them, and each screen change is a short fade.
