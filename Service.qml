@@ -384,6 +384,7 @@ Item {
           + (lid ? ", lid closed" : ""))
         root.lidClosed = lid
         root.lidKnown = true
+        if (lid) root.sensorState = "lid"   // wantSensor stays false, so onWantSensorChanged won't say it
         lidWatch.running = true
         if (screen.ready) backlightWatch.running = true
         screen.readCurrent()

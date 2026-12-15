@@ -54,7 +54,7 @@ BarWidget {
     return strings.t("level").arg(Commons.I18n.formatNumber(n))
   }
   function levelOf(l) {
-    if (!l) return "–"
+    if (!l || root.lidClosed) return "–"
     if (l.levels <= 0) return root.percent(l.currentPercent)
     return root.levelName(Math.round(l.currentPercent * l.levels / 100), l.levels)
   }
@@ -67,7 +67,9 @@ BarWidget {
   }
 
   // What the sensor side is doing, when it is worth saying.
+  readonly property bool lidClosed: !!service && service.lidKnown && service.lidClosed
   readonly property string sensorText: {
+    if (lidClosed) return strings.t("sensor.lid")
     if (!service || light.mode !== "auto") return ""
     var s = service.sensorState
     if (s === "claimed" || s === "starting") return ""
@@ -81,7 +83,7 @@ BarWidget {
     text: root.anyAuto ? "\u{F00E1}" : "\u{F00DF}"
     tooltipText: {
       // Lid closed: the screen is off and the keyboard dark, whatever sysfs says.
-      if (root.service && root.service.lidKnown && root.service.lidClosed) return strings.t("tooltip.lid")
+      if (root.lidClosed) return strings.t("tooltip.lid")
       var lines = []
       if (root.hasScreen)
         lines.push(strings.t("tooltip.screen").arg(root.modeLabel(root.prefs.screen.mode)).arg(root.levelOf(root.screenLight)))
@@ -170,8 +172,8 @@ BarWidget {
         textFormat: Text.PlainText
         visible: text !== ""
         text: {
-          if (root.light.mode === "manual") return strings.t("status.manual")
           if (root.sensorText) return root.sensorText
+          if (root.light.mode === "manual") return strings.t("status.manual")
           if (Math.round(root.offset) !== 0) return root.offsetText
           return strings.t("status.keys." + root.shown)
         }
