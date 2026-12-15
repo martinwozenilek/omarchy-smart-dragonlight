@@ -17,6 +17,7 @@
   "fade.instant": "Change instantly",
   "tooltip.screen": "Screen: %1 · %2",
   "tooltip.keyboard": "Keyboard: %1 · %2",
+  "tooltip.lid": "Lid closed",
   "light.screen": "Screen",
   "light.keyboard": "Keyboard",
   "status.keys.screen": "Your brightness keys shift the curve",

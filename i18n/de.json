@@ -17,6 +17,7 @@
   "fade.instant": "Sofort ändern",
   "tooltip.screen": "Bildschirm: %1 · %2",
   "tooltip.keyboard": "Tastatur: %1 · %2",
+  "tooltip.lid": "Deckel zu",
   "light.screen": "Bildschirm",
   "light.keyboard": "Tastatur",
   "status.keys.screen": "Die Helligkeitstasten verschieben die Kurve",

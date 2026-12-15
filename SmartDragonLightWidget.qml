@@ -80,6 +80,8 @@ BarWidget {
     bar: root.bar
     text: root.anyAuto ? "\u{F00E1}" : "\u{F00DF}"
     tooltipText: {
+      // Lid closed: the screen is off and the keyboard dark, whatever sysfs says.
+      if (root.service && root.service.lidKnown && root.service.lidClosed) return strings.t("tooltip.lid")
       var lines = []
       if (root.hasScreen)
         lines.push(strings.t("tooltip.screen").arg(root.modeLabel(root.prefs.screen.mode)).arg(root.levelOf(root.screenLight)))
