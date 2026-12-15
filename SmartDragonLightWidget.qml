@@ -54,7 +54,8 @@ BarWidget {
     return strings.t("level").arg(Commons.I18n.formatNumber(n))
   }
   function levelOf(l) {
-    if (!l || root.lidClosed) return "–"
+    if (!l) return "–"
+    if (root.lidClosed) return l.levels <= 0 ? root.percent(0) : root.levelName(0, l.levels)   // dark, whatever sysfs says
     if (l.levels <= 0) return root.percent(l.currentPercent)
     return root.levelName(Math.round(l.currentPercent * l.levels / 100), l.levels)
   }
@@ -133,7 +134,7 @@ BarWidget {
           width: parent.width
           elide: Text.ElideRight
           textFormat: Text.PlainText
-          text: strings.t("status.room").arg(Model.formatLux(root.service ? root.service.lux : -1))
+          text: strings.t("status.room").arg(Model.formatLux(root.lidClosed ? 0 : root.service ? root.service.lux : -1))
           color: Commons.Color.popups.text
           opacity: 0.8
           font.family: Style.font.family
