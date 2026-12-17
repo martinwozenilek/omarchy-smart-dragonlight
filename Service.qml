@@ -155,7 +155,7 @@ Item {
   // The keyboard's own light key (on a Surface) changes the level without
   // Linux seeing it, so sysfs may say 1 while the keyboard is dark. Writing the
   // same value again reaches the keyboard: done when it is switched to Auto and
-  // on the first decision after start, resume or opening the lid.
+  // on the first decision after start, resume, unlock or opening the lid.
   property bool keyboardForce: true
   function apply() {
     if (root.lux < 0 || ramp.running) return
@@ -171,7 +171,7 @@ Item {
     if (blocked) {
       if (root.panelBlockedLogged !== blocked) info(blocked + ": not changing the lights")
       root.panelBlockedLogged = blocked
-      return     // appliedAmbient stays: the next change in the room tries again
+      return     // appliedAmbient stays: the unlock or the next change in the room tries again
     }
     root.panelBlockedLogged = ""
     if (applyKeyboard(p.ambient, p.lux, p.force)) root.keyboardForce = false
@@ -298,6 +298,22 @@ Item {
       stopSensor(root.lidClosed ? "lid" : "manual")
       if (root.lidClosed) info("lid closed: sensor released")
     }
+  }
+
+  // While locked, the panel may be blanked (nothing is written) and the keyboard
+  // is left alone, so the room can change unanswered. monitor-sensor prints only
+  // changes: in steady light no reading would follow the unlock, so decide anew.
+  onLockedChanged: {
+    if (locked) unlocked.stop()
+    else unlocked.restart()
+  }
+
+  function followUnlock() {
+    if (ramp.running) { unlocked.restart(); return }
+    checkManual(screen)          // against the room they were set for
+    checkManual(keyboard)
+    root.appliedAmbient = -1     // act on the present reading, or the first one to come
+    evaluate()
   }
 
   onLidClosedChanged: if (!lidClosed && lidKnown) log("lid opened")
@@ -462,6 +478,8 @@ Item {
   // Each runs only while something is pending.
   Timer { id: retry; onTriggered: root.startSensor() }
   Timer { id: settle; interval: 3000; onTriggered: root.evaluate() }
+  // Leaves the lock screen time to turn the panel and the keyboard light back on.
+  Timer { id: unlocked; interval: 1500; onTriggered: root.followUnlock() }
   Timer { id: reapply; interval: 300; onTriggered: root.apply() }
   Timer { id: manual; interval: 1000; onTriggered: if (!ramp.running) root.checkManual(screen) }
   Timer {
