@@ -267,7 +267,11 @@ Item {
       root.everClaimed = true
       root.retries = 0
       root.lux = e.lux
-      settle.restart()        // a few seconds of fresh readings before the first change
+      // A few seconds of fresh readings before the first change (the value in
+      // this line may be an old one); after an unlock you are waiting: one.
+      settle.interval = root.reclaiming ? 1000 : 3000
+      root.reclaiming = false
+      settle.restart()
     } else if (e.kind === "lux") {
       if (root.sensorState !== "claimed") return
       root.lux = e.lux
@@ -306,8 +310,26 @@ Item {
   // is left alone, so the room can change unanswered. monitor-sensor prints only
   // changes: in steady light no reading would follow the unlock, so decide anew.
   onLockedChanged: {
-    if (locked) unlocked.stop()
-    else unlocked.restart()
+    if (locked) { unlocked.stop(); return }
+    reclaimSensor()
+    unlocked.restart()
+  }
+
+  // Over a lock the sensor can stop sending while iio-sensor-proxy keeps
+  // answering with its last value (seen on a Surface Laptop 8: 9 lux in the
+  // dark). Only releasing and claiming it again brings fresh readings.
+  property bool reclaiming: false
+  function reclaimSensor() {
+    if (!root.wantSensor || root.sensorState === "missing") return
+    settle.stop()
+    hold.stop()
+    root.reclaiming = true
+    root.sensorState = "waiting"
+    root.lux = -1
+    root.retries = 0
+    sensor.running = false
+    retry.interval = 1000        // the proxy must see the release first
+    retry.restart()
   }
 
   function followUnlock() {
@@ -315,7 +337,7 @@ Item {
     console.info("smartdragonlight: unlocked: setting the lights for the room")
     checkManual(screen)          // against the room they were set for
     checkManual(keyboard)
-    root.appliedAmbient = -1     // act on the present reading, or the first one to come
+    root.appliedAmbient = -1     // act once the sensor, claimed afresh, has settled
     evaluate()
   }
 
