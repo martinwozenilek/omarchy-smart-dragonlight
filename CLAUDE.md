@@ -27,7 +27,7 @@ On the development machine the plugin is installed from GitHub (`omarchy plugin 
   - screen manual changes: `udevadm monitor --subsystem-match=backlight` (uevents), checked 1 s after the last one.
   - keyboard manual changes: the LED sends **no uevents**. Its sysfs value is read when input pauses for 2 s (`IdleMonitor`), before each decision, and when the card opens.
   - lid: `gdbus monitor` on logind `LidClosed`. Closing it stops `monitor-sensor`, which releases the sensor.
-  - unlock: `shell.sessionLocked` turning false makes a fresh decision 1.5 s later (after the lock screen's `restore`). Needed because `monitor-sensor` prints only changes, so steady light brings no reading after the unlock.
+  - unlock: the widget passes `bar.sessionLocked` to the service's `locked` (a service's own `shell.sessionLocked` is always false: Omarchy binds it only for full-bar plugins, so without the widget on the bar there is no lock signal). Turning false makes a fresh decision 1.5 s later (after the lock screen's `restore`). Needed because `monitor-sensor` prints only changes, so steady light brings no reading after the unlock.
   - decision flow: a reading leaves a band around `appliedAmbient` → hold timer (rise 3 s / fall 6 s) → `apply()` → `hyprctl` panel check → `applyKeyboard` (single `brightnessctl` write) and `applyScreen` (10-step ramp, aborted if someone else writes mid-ramp).
   - A light value that differs from `expectedRaw` is the user's change: in Auto it becomes that light's `offset` (persisted). Switching a light back to Auto **adopts** its current value first, so Manual changes are never learned.
 - **`components/Light.qml`**: per-light hardware state (`device`, `max`, `levels` = max if ≤ 10 else 0, `expectedRaw`, `currentPercent`, sysfs reads). **`components/CurveEditor.qml`**: canvas editor; `levels > 0` draws a staircase and snaps points.
@@ -39,7 +39,7 @@ On the development machine the plugin is installed from GitHub (`omarchy plugin 
 
 - Screen: `/sys/class/backlight/backlight`, max 4095, written through `brightnessctl` (logind, no root).
 - Keyboard: `microsoft::kbd_backlight`, max 3. The keyboard's **own light key and its idle fade happen in firmware and are invisible to Linux**: sysfs can say 1 while the keys are dark. Writing the same value again does reach the keyboard, so the plugin forces a keyboard write when it is switched to Auto and on the first decision after start, resume, unlock or lid open. A write while it has faded doesn't wake it. Omarchy's Ctrl + screen-brightness keys (`omarchy-brightness-keyboard`) do go through sysfs.
-- The lock screen runs `omarchy-brightness-keyboard off; omarchy-brightness-display off` when it blanks, and `restore` on wake. The plugin reads and writes nothing while `eDP-*` is blanked or disabled, and nothing for the keyboard while `shell.sessionLocked`.
+- The lock screen runs `omarchy-brightness-keyboard off; omarchy-brightness-display off` when it blanks, and `restore` on wake. The plugin reads and writes nothing while `eDP-*` is blanked or disabled, and nothing for the keyboard while the service's `locked` is true.
 
 ## Testing on hardware
 

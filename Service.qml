@@ -40,7 +40,9 @@ Item {
   function light(name) { return name === "keyboard" ? keyboard : screen }
 
   readonly property bool ready: screen.ready || keyboard.ready
-  readonly property bool locked: !!(shell && shell.sessionLocked)
+  // Set by the bar widget: Omarchy tells bar widgets that the session is locked
+  // (bar.sessionLocked), while a service's shell.sessionLocked stays false.
+  property bool locked: false
   readonly property bool screenAuto: screen.ready && settings.screen.mode === "auto"
   readonly property bool keyboardAuto: keyboard.ready && settings.keyboard.mode === "auto"
 
@@ -310,6 +312,7 @@ Item {
 
   function followUnlock() {
     if (ramp.running) { unlocked.restart(); return }
+    console.info("smartdragonlight: unlocked: setting the lights for the room")
     checkManual(screen)          // against the room they were set for
     checkManual(keyboard)
     root.appliedAmbient = -1     // act on the present reading, or the first one to come

@@ -16,6 +16,12 @@ BarWidget {
   implicitHeight: button.implicitHeight
 
   readonly property var service: bar && bar.shell ? bar.shell.serviceFor("smartdragonlight.ambient") : null
+  // The service can't see the lock itself; see `locked` there.
+  readonly property bool sessionLocked: !!(bar && bar.sessionLocked)
+  function syncLocked() { if (service) service.locked = sessionLocked }
+  onSessionLockedChanged: syncLocked()
+  onServiceChanged: syncLocked()
+
   readonly property var prefs: service ? service.settings : Model.parseSettings("")
   readonly property var screenLight: service ? service.screenLight : null
   readonly property var keyboardLight: service ? service.keyboardLight : null
